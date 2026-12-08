@@ -1,65 +1,173 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Somsak Fongphitak | IT Portfolio</title>
+  <title data-en="Somsak Fongphitak | Portfolio">สมศักดิ์ ฟองพิทักษ์ | พอร์ตโฟลิโอ</title>
+  <link rel="icon" href="data:,">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="style.css" rel="stylesheet">
+  <script src="language.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main" data-en="Skip to content">ข้ามไปยังเนื้อหา</a>
   <header class="site-header">
-    <nav class="navbar navbar-expand-md container py-3" aria-label="เมนูหลัก">
-      <a class="navbar-brand fw-bold" href="#home">Somsak<span>.</span></a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="เปิดเมนู">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navigation">
-        <div class="navbar-nav ms-auto gap-md-3">
-          <a class="nav-link" href="#home">หน้าแรก</a>
-          <a class="nav-link" href="#about">เกี่ยวกับฉัน</a>
-          <a class="nav-link" href="#skills">ทักษะ</a>
-          <a class="nav-link" href="#projects">ผลงาน</a>
-          <a class="nav-link" href="#contact">ติดต่อ</a>
-        </div>
-        <div class="language-switch ms-md-4 mt-3 mt-md-0" role="group" aria-label="เลือกภาษา / Choose language">
-          <button type="button" data-language="th" aria-pressed="true">ไทย</button>
-          <button type="button" data-language="en" aria-pressed="false">EN</button>
-        </div>
+    <nav class="shell site-nav" aria-label="เมนูหลัก" data-en-label="Main navigation">
+      <a class="wordmark" href="#home">SF</a>
+      <button type="button" class="menu-toggle" aria-controls="navigation" aria-expanded="false" data-en="Menu">เมนู</button>
+      <div class="nav-links" id="navigation">
+        <a href="#home" data-en="Home">หน้าแรก</a>
+        <a href="#projects" data-en="Projects">ผลงาน</a>
+        <a href="#about" data-en="Education">การศึกษา</a>
+        <a href="#skills" data-en="Skills">ทักษะ</a>
+        <a href="#contact" data-en="Contact">ติดต่อ</a>
+      </div>
+      <div class="language-switch" role="group" aria-label="ภาษา" data-en-label="Language">
+        <button type="button" lang="th" aria-label="ภาษาไทย" data-language="th" aria-pressed="true">TH</button>
+        <button type="button" lang="en" aria-label="English" data-language="en" aria-pressed="false">EN</button>
       </div>
     </nav>
   </header>
-  <main>
-    <section id="home" class="hero container">
-      <div class="row align-items-center g-5">
-        <div class="col-lg-7">
-          <p class="eyebrow">IT INTERNSHIP PORTFOLIO</p>
-          <h1><span>สมศักดิ์ ฟองพิทักษ์</span></h1>
-          <p class="hero-description">นักศึกษาเทคโนโลยีสารสนเทศอัจฉริยะ ที่สนใจ Backend, การทดสอบ API และระบบสารสนเทศ พร้อมเรียนรู้จากการทำงานจริง</p>
-          <div class="d-flex flex-wrap gap-3 mt-4">
-            <a href="#projects" class="btn btn-primary-custom">ดูผลงาน</a>
-            <a href="#contact" class="btn btn-outline-custom">ติดต่อฉัน</a>
+  <main id="main" tabindex="-1">
+    <section id="home" class="shell hero">
+      <div>
+        <h1 tabindex="-1" data-en="Somsak Fongphitak">สมศักดิ์ ฟองพิทักษ์</h1>
+        <p class="hero-role" data-en="Cooperative Education in Backend Development or Software QA">สหกิจศึกษาด้านการพัฒนาระบบหลังบ้านหรือการประกันคุณภาพซอฟต์แวร์</p>
+        <p class="hero-description" data-en="I am a third-year Intelligent Information Technology student at Walailak University seeking a cooperative education placement. My project experience includes developing REST APIs, designing automated tests, and validating document import workflows.">กำลังศึกษาอยู่ชั้นปีที่ 3 สาขาเทคโนโลยีสารสนเทศอัจฉริยะ มหาวิทยาลัยวลัยลักษณ์ และกำลังมองหาโอกาสปฏิบัติงานสหกิจศึกษา มีประสบการณ์จากโครงการด้านการพัฒนา REST API การออกแบบการทดสอบอัตโนมัติ และการตรวจสอบขั้นตอนการนำเข้าเอกสาร</p>
+        <div class="actions">
+          <a class="action action-primary" href="#projects" data-en="View projects">ดูผลงาน</a>
+          <a class="action" href="#contact" data-en="Contact">ติดต่อ</a>
+        </div>
+      </div>
+      <img class="portrait" src="portrait.jpg" alt="ภาพถ่ายของสมศักดิ์ ฟองพิทักษ์" data-en-alt="Portrait of Somsak Fongphitak" width="1156" height="1541">
+    </section>
+    <section id="projects" class="shell projects">
+      <h2 tabindex="-1" data-en="Selected projects">ผลงานที่คัดเลือก</h2>
+      <article class="project project-feature">
+        <div class="project-copy">
+          <h3>Import Service</h3>
+          <p class="project-meta" data-en="Course Project · Three-Person Team · In Development">โครงการรายวิชา · ทีม 3 คน · อยู่ระหว่างการพัฒนา</p>
+          <p data-en="I am responsible for developing the document import module and preview page. The module validates uploaded PDF and DOCX files and extracts text and tables. The preview page allows users to review and edit the extracted data before confirming the import.">รับผิดชอบการพัฒนาโมดูลนำเข้าเอกสารและหน้าตรวจสอบข้อมูลก่อนนำเข้า โมดูลจะตรวจสอบไฟล์ PDF และ DOCX ที่อัปโหลดและสกัดข้อความกับตาราง ผู้ใช้สามารถตรวจสอบและแก้ไขข้อมูลที่สกัดได้ก่อนยืนยันการนำเข้า</p>
+          <details>
+            <summary data-en="Data Storage and Vector Embeddings">การจัดเก็บข้อมูลและเวกเตอร์</summary>
+            <p data-en="The service stores extracted data in MongoDB. It also divides the text into segments and stores the vector embedding for each segment in ChromaDB.">ระบบจัดเก็บข้อมูลที่สกัดได้ใน MongoDB และแบ่งข้อความเป็นส่วนย่อยเพื่อจัดเก็บเวกเตอร์ของแต่ละส่วนใน ChromaDB</p>
+          </details>
+        </div>
+        <figure class="project-media">
+          <img src="document-import-pipeline.png" alt="ขั้นตอนนำเข้าเอกสาร ตั้งแต่อัปโหลด ตรวจไฟล์ และสกัดข้อมูล ไปจนถึงจัดเก็บใน MongoDB และ ChromaDB" data-en-alt="Document import pipeline from upload, file validation and extraction to storage in MongoDB and ChromaDB" width="1672" height="941">
+          <figcaption><a id="open-diagram" href="document-import-pipeline.png" data-en="View the Full-Size Document Import Diagram">ดูแผนภาพการนำเข้าเอกสารขนาดเต็ม</a></figcaption>
+        </figure>
+      </article>
+      <article class="project project-testing">
+        <div class="project-copy">
+          <h3>Automated Software Testing Case Studies</h3>
+          <p class="project-meta" data-en="Individual Coursework · 2026">ผลงานรายวิชา (รายบุคคล) · 2026</p>
+          <p data-en="I designed and automated test cases for a water bill calculator and a library lending system using Python’s unittest framework. I configured GitHub Actions to run the test suites automatically.">ออกแบบกรณีทดสอบและพัฒนาชุดทดสอบอัตโนมัติสำหรับโปรแกรมคำนวณค่าน้ำและระบบยืม–คืนหนังสือ โดยใช้ unittest ของ Python และตั้งค่า GitHub Actions ให้เรียกใช้ชุดทดสอบโดยอัตโนมัติ</p>
+          <details>
+            <summary data-en="Test coverage details">รายละเอียดกรณีทดสอบ</summary>
+            <p data-en="The test cases cover expected behavior, boundary values, invalid inputs, and changes in system state.">กรณีทดสอบครอบคลุมการทำงานตามที่คาดหวัง ค่าที่ขอบเขต ข้อมูลนำเข้าที่ไม่ถูกต้อง และการเปลี่ยนสถานะของระบบ</p>
+          </details>
+        </div>
+        <div class="test-evidence">
+          <dl class="test-counts">
+            <div><dt data-en="Test cases">กรณีทดสอบ</dt><dd>30</dd></div>
+            <div><dt>Unit</dt><dd>14</dd></div>
+            <div><dt>System</dt><dd>16</dd></div>
+          </dl>
+          <div class="project-links">
+            <a href="https://github.com/somsakk301/software-testing-case-studies" target="_blank" rel="noopener noreferrer" data-en="View test code on GitHub">ดูโค้ดทดสอบบน GitHub</a>
+            <a href="https://github.com/somsakk301/software-testing-case-studies/actions" target="_blank" rel="noopener noreferrer" data-en="View test runs on GitHub Actions">ดูผลการทดสอบบน GitHub Actions</a>
           </div>
         </div>
-        <div class="col-lg-5"><aside class="profile-card" aria-label="ข้อมูลผู้สมัคร"><div class="profile-top"><div class="portrait-frame"><img src="portrait.png" alt="ภาพถ่ายของสมศักดิ์ ฟองพิทักษ์" class="portrait" width="159" height="178"></div><div><span class="profile-status">กำลังมองหาโอกาสฝึกสหกิจ</span><h2>สมศักดิ์ ฟองพิทักษ์</h2><p class="profile-role">IT Internship Candidate</p></div></div><div class="profile-divider"></div><div class="profile-info"><span>การศึกษา</span><p>มหาวิทยาลัยวลัยลักษณ์<br>เทคโนโลยีสารสนเทศอัจฉริยะ</p></div><div class="profile-info"><span>ความสนใจ</span><p>Backend · Database · Testing</p></div></aside></div>
+      </article>
+      <article class="project project-order">
+        <div class="project-copy">
+          <h3>Order Management System</h3>
+          <p class="project-meta" data-en="Individual Project · 2025">โครงการรายบุคคล · 2025</p>
+          <p data-en="I developed a REST API with Spring Boot to create, retrieve, update, and delete orders. The system validates input, supports multiple items per order, and calculates order totals automatically.">พัฒนา REST API ด้วย Spring Boot สำหรับสร้าง เรียกดู แก้ไข และลบคำสั่งซื้อ ระบบตรวจสอบข้อมูลนำเข้า รองรับสินค้าหลายรายการในคำสั่งซื้อเดียว และคำนวณยอดรวมโดยอัตโนมัติ</p>
+          <div class="project-links">
+            <a href="https://somsakk301.github.io/order-management-system/" target="_blank" rel="noopener noreferrer" data-en="Try the Order Management Demo">ทดลองใช้ระบบจัดการคำสั่งซื้อ</a>
+            <a href="https://github.com/somsakk301/order-management-system" target="_blank" rel="noopener noreferrer" data-en="View order system code on GitHub">ดูโค้ดระบบคำสั่งซื้อบน GitHub</a>
+          </div>
+          <details>
+            <summary data-en="Backend Structure and Database">โครงสร้างระบบหลังบ้านและฐานข้อมูล</summary>
+            <p data-en="I organized the backend into Controller, Service, Repository, and Model layers, used Spring Data JPA to store data in H2, and configured Docker Compose to start the application.">จัดโครงสร้างระบบหลังบ้านเป็นชั้น Controller, Service, Repository และ Model ใช้ Spring Data JPA จัดเก็บข้อมูลในฐานข้อมูล H2 และตั้งค่า Docker Compose สำหรับเริ่มต้นระบบ</p>
+          </details>
+        </div>
+        <figure class="project-media">
+          <img src="order-management-preview.png" alt="หน้าจอระบบจัดการคำสั่งซื้อ แสดงแบบฟอร์มลูกค้าและรายการสินค้า" data-en-alt="Order management screen showing the customer form and order line items" width="1828" height="871" loading="lazy">
+        </figure>
+      </article>
+      <article class="project project-landslide">
+        <div class="project-copy">
+          <h3>Landslide Watch <span data-en="Landslide risk monitoring system">ระบบติดตามความเสี่ยงดินถล่ม</span></h3>
+          <p class="project-meta" data-en="Team Project · Educational Prototype · 2026">โครงการกลุ่ม · ต้นแบบเพื่อการศึกษา · 2026</p>
+          <p data-en="I integrated the sensors and contributed to the flow of sensor readings from the ESP8266 to the dashboard. The prototype monitors soil moisture, rain, and vibration.">รับผิดชอบการเชื่อมต่อเซนเซอร์และมีส่วนพัฒนาการส่งข้อมูลจาก ESP8266 ไปยังแดชบอร์ด ต้นแบบใช้ติดตามความชื้นในดิน ฝน และแรงสั่นสะเทือน</p>
+          <details>
+            <summary data-en="Sensor and dashboard details">รายละเอียดเซนเซอร์และแดชบอร์ด</summary>
+            <p data-en="The dashboard displays the latest sensor readings, the risk level calculated according to the prototype’s criteria, and the device connection status. The online demo uses simulated readings.">แดชบอร์ดแสดงค่าล่าสุดจากเซนเซอร์ ระดับความเสี่ยงที่คำนวณตามเกณฑ์ของต้นแบบ และสถานะการเชื่อมต่ออุปกรณ์ ตัวอย่างออนไลน์ใช้ข้อมูลจำลอง</p>
+          </details>
+          <div id="landslide-demo" class="actions">
+            <a class="action action-primary" href="landslide-watch.html" data-en="Try the Landslide Watch Simulation">ทดลองใช้ Landslide Watch ในโหมดจำลอง</a>
+          </div>
+        </div>
+        <figure class="project-media">
+          <img src="landslide-watch-preview.png" alt="แดชบอร์ดจำลอง Landslide Watch แสดงระดับความเสี่ยงปกติและข้อมูลจากเซนเซอร์" data-en-alt="Landslide Watch simulation dashboard showing normal risk status and sensor readings" width="1878" height="731" loading="lazy">
+          <figcaption>
+            <ol class="data-flow" aria-label="เส้นทางข้อมูลจากเซนเซอร์" data-en-label="Sensor data path">
+              <li>ESP8266</li>
+              <li>MQTT</li>
+              <li>FastAPI / MongoDB</li>
+              <li data-en="Dashboard">แดชบอร์ด</li>
+            </ol>
+          </figcaption>
+        </figure>
+      </article>
+    </section>
+    <section id="about" class="education band">
+      <div class="shell band-layout">
+        <h2 tabindex="-1" data-en="Education">การศึกษา</h2>
+        <div>
+          <h3 data-en="Walailak University">มหาวิทยาลัยวลัยลักษณ์</h3>
+          <p data-en="Bachelor of Science (Intelligent Information Technology)">วิทยาศาสตรบัณฑิต (เทคโนโลยีสารสนเทศอัจฉริยะ)</p>
+          <p data-en="School of Informatics">สำนักวิชาสารสนเทศศาสตร์</p>
+          <p class="education-year" data-en="2024–Present · GPAX 3.50/4.00">2024–ปัจจุบัน · เกรดเฉลี่ยสะสม 3.50/4.00</p>
+        </div>
       </div>
     </section>
-    <section id="about" class="section-muted"><div class="container section-space"><p class="eyebrow">ABOUT ME</p><h2>เกี่ยวกับฉัน</h2><p>ผมเป็นนักศึกษาชั้นปีที่ 3 สาขาเทคโนโลยีสารสนเทศอัจฉริยะ มหาวิทยาลัยวลัยลักษณ์ สนใจการพัฒนาระบบหลังบ้าน การจัดการฐานข้อมูล และการทดสอบซอฟต์แวร์</p><p>จากการเรียนและทำโครงการ ผมได้ฝึกพัฒนา API จัดการข้อมูลจากเอกสาร และทดสอบการทำงานของระบบ ปัจจุบันกำลังมองหาโอกาสฝึกสหกิจเพื่อเรียนรู้จากการทำงานจริง พัฒนาทักษะ และนำความรู้ไปช่วยสนับสนุนงานของทีม</p><div class="education-highlights" aria-label="ข้อมูลการศึกษา"><div class="education-highlight"><span>เกรดเฉลี่ยสะสม · GPA</span><strong>3.84 <small>/ 4.00</small></strong></div><div class="education-highlight"><span>สาขาวิชา</span><strong class="education-detail">เทคโนโลยีสารสนเทศอัจฉริยะ</strong></div><div class="education-highlight"><span>คาดว่าจะสำเร็จการศึกษา</span><strong class="education-detail">ตุลาคม 2027</strong></div></div></div></section>
-    <section id="skills" class="container section-space"><p class="eyebrow">SKILLS &amp; TOOLS</p><h2>ทักษะและเครื่องมือ</h2><p class="section-intro">เทคโนโลยีที่เคยใช้ในการเรียนและพัฒนาโครงการ</p><div class="row g-4 mt-2">
-      <div class="col-md-4"><article class="skill-card"><h3>Backend &amp; Web</h3><p>Python, Java, FastAPI, Spring Boot, REST API, HTML, CSS และ JavaScript</p></article></div>
-      <div class="col-md-4"><article class="skill-card"><h3>Database &amp; Data</h3><p>MongoDB, SQLite, PostgreSQL, SQLAlchemy และ ChromaDB</p></article></div>
-      <div class="col-md-4"><article class="skill-card"><h3>Testing &amp; Tools</h3><p>pytest, unittest, Swagger, Git, Docker และ Docker Compose</p></article></div>
-    </div></section>
-    <section id="projects" class="container section-space"><p class="eyebrow">SELECTED PROJECTS</p><h2>ผลงานที่คัดเลือก</h2><div class="row g-4 mt-2">
-      <div class="col-md-6"><article class="project-card"><small>01 / งานกลุ่ม · รับผิดชอบส่วน IMPORT</small><h3>Import Service</h3><p>ระบบนำเข้าเอกสาร PDF และ DOCX ตรวจสอบไฟล์ สกัดข้อความและตาราง รวมถึงจัดเก็บข้อมูลเพื่อใช้งานต่อ</p><details><summary>ดูรายละเอียด</summary><p>รับผิดชอบส่วน Import และหน้า Preview สำหรับตรวจสอบและแก้ไขข้อมูลก่อนยืนยัน รวมถึงการแบ่งข้อความและจัดเก็บ vector embeddings</p></details><span>Python · FastAPI · MongoDB · ChromaDB</span></article></div>
-      <div class="col-md-6"><article class="project-card"><small>02 / กำลังพัฒนา</small><h3>FlowTrack</h3><p>ระบบจัดการขั้นตอนงานและติดตามสถานะเอกสารอย่างยืดหยุ่น</p><details><summary>ดูรายละเอียด</summary><p>สร้าง workflow และจัดการรายการงาน เปลี่ยนสถานะ บันทึก timeline สร้างหมายเลขอ้างอิง พร้อม REST API, Swagger และ automated testing</p></details><span>FastAPI · SQLAlchemy · SQLite · PostgreSQL · pytest</span></article></div>
-      <div class="col-md-6"><article class="project-card"><small>03 / มินิโปรเจกต์เดี่ยว</small><h3>Order Management System</h3><p>ระบบจัดการคำสั่งซื้อที่รองรับสินค้าหลายรายการและคำนวณยอดรวม</p><img class="project-preview" src="order-management-preview.png" alt="หน้าจอระบบจัดการคำสั่งซื้อ แสดงแบบฟอร์มข้อมูลลูกค้าและรายการสินค้า" loading="lazy" width="1828" height="871"><div class="project-links"><a class="project-demo-link" href="https://somsakk301.github.io/order-management-system/" target="_blank" rel="noopener noreferrer">ทดลองระบบ</a><a class="project-code-link" href="https://github.com/somsakk301/order-management-system" target="_blank" rel="noopener noreferrer">ดูโค้ด</a></div><details><summary>ดูรายละเอียด</summary><p>พัฒนาระบบจัดการคำสั่งซื้อแบบ CRUD รองรับสินค้าหลายรายการ คำนวณยอดรวมอัตโนมัติ และจัดเก็บข้อมูลด้วย H2 Database โดยออกแบบ Backend แยกเป็น Controller, Service, Repository และ Model พร้อมรันระบบผ่าน Docker Compose</p></details><span>Java · Spring Boot · Spring Data JPA · H2</span></article></div>
-      <div class="col-md-6"><article class="project-card"><small>04 / งานรายวิชา · SOFTWARE TESTING</small><h3>Software Testing Case Studies</h3><p>กรณีศึกษาการออกแบบ Test Case เพื่อตรวจสอบความถูกต้องของฟังก์ชันและกระบวนการทำงานของระบบ</p><div class="test-summary" aria-label="สรุปผลการทดสอบ"><div class="test-summary-head"><div class="test-status"><span class="test-status-icon" aria-hidden="true">✓</span><div class="test-status-copy"><strong>ALL TESTS PASSED</strong><small>ตรวจสอบด้วย GitHub Actions</small></div></div><div class="test-total"><strong>30 / 30</strong><small>Test Cases Passed</small></div></div><div class="test-breakdown"><div><span>Unit Testing</span><strong>14 / 14</strong></div><div><span>System Testing</span><strong>16 / 16</strong></div></div></div><div class="project-links"><a class="project-code-link" href="https://github.com/somsakk301/software-testing-case-studies" target="_blank" rel="noopener noreferrer">ดูโค้ด</a><a class="project-result-link" href="https://github.com/somsakk301/software-testing-case-studies/actions" target="_blank" rel="noopener noreferrer">ดูผลการทดสอบ</a></div><details><summary>ดูรายละเอียด</summary><p>ออกแบบและพัฒนา Automated Test ด้วย Python unittest จำนวน 30 กรณี สำหรับโปรแกรมคำนวณค่าน้ำและระบบยืม–คืนหนังสือ ครอบคลุมกรณีปกติ ค่าขอบเขต ข้อมูลไม่ถูกต้อง และการเปลี่ยนแปลงสถานะของระบบ พร้อมตั้งค่า GitHub Actions ให้รันทดสอบอัตโนมัติทุกครั้งที่มีการอัปเดตโค้ด</p></details><span>Python · unittest · GitHub Actions</span></article></div>
-    </div></section>
-    <section id="contact" class="section-muted"><div class="container section-space"><p class="eyebrow">GET IN TOUCH</p><h2>ติดต่อฉัน</h2><p>ยินดีพูดคุยเกี่ยวกับโอกาสฝึกสหกิจและการเรียนรู้ด้านเทคโนโลยี</p><div class="contact-details"><a class="contact-link" href="mailto:somsakkee0941@gmail.com">somsakkee0941@gmail.com</a><a class="phone-link" href="tel:+66853720941">085-372-0941</a><p class="contact-location">นครศรีธรรมราช</p></div></div></section>
+    <section id="skills" class="shell skills band-layout">
+      <h2 tabindex="-1" data-en="Technical Skills">ทักษะทางเทคนิค</h2>
+      <div class="skills-list">
+        <div>
+          <h3 data-en="Backend Development">การพัฒนาระบบหลังบ้าน</h3>
+          <p data-en="REST API development, input validation, and database integration">การพัฒนา REST API การตรวจสอบข้อมูลนำเข้า และการเชื่อมต่อฐานข้อมูล</p>
+          <p class="tool-list">Java · Spring Boot · Python · FastAPI · MongoDB · H2</p>
+        </div>
+        <div>
+          <h3 data-en="Software Testing">การทดสอบซอฟต์แวร์</h3>
+          <p data-en="Unit and system test design, test automation, and continuous integration">การออกแบบกรณีทดสอบระดับหน่วยและระดับระบบ การทดสอบอัตโนมัติ และการทดสอบผ่านกระบวนการ Continuous Integration (CI)</p>
+          <p class="tool-list">unittest · pytest · GitHub Actions</p>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="contact band">
+      <div class="shell band-layout">
+        <h2 tabindex="-1" data-en="Contact">ติดต่อ</h2>
+        <address class="contact-links">
+          <a href="mailto:somsakkee0941@gmail.com">somsakkee0941@gmail.com</a>
+          <a href="tel:+66853720941">085-372-0941</a>
+        </address>
+      </div>
+    </section>
   </main>
-  <footer class="container py-4 text-secondary small">© Somsak Fongphitak</footer>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="script.js"></script>
+  <dialog id="diagram-dialog" aria-labelledby="diagram-title">
+    <div class="dialog-heading">
+      <h2 id="diagram-title" data-en="Document import diagram">แผนภาพการนำเข้าเอกสาร</h2>
+      <form method="dialog"><button class="action" data-en="Close">ปิด</button></form>
+    </div>
+    <div id="diagram-image"></div>
+    <a href="document-import-pipeline.png" target="_blank" rel="noopener noreferrer" data-en="Open original PNG in a new tab">เปิดไฟล์ PNG ต้นฉบับในแท็บใหม่</a>
+  </dialog>
 </body>
 </html>

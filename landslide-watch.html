@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Landslide Watch | Dashboard Simulation">Landslide Watch | ระบบแสดงผลจำลอง</title>
+  <link rel="icon" href="data:,">
+  <link href="landslide-watch.css" rel="stylesheet">
+  <script src="language.js" defer></script>
+  <script src="landslide-demo.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#overview" data-en="Skip to dashboard">ข้ามไปยังแดชบอร์ด</a>
+  <div class="shell">
+    <aside>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">LW</div>
+        <div><strong>Landslide Watch</strong><small>ESP8266</small></div>
+      </div>
+      <nav aria-label="เมนูแดชบอร์ด" data-en-label="Dashboard navigation">
+        <a class="active" href="#overview" aria-current="location" aria-label="ภาพรวม" data-en-label="Overview"><span aria-hidden="true">◈</span><b data-en="Overview">ภาพรวม</b></a>
+        <a href="#sensors" aria-label="ข้อมูลเซนเซอร์" data-en-label="Sensor feed"><span aria-hidden="true">⌁</span><b data-en="Sensor feed">ข้อมูลเซนเซอร์</b></a>
+        <a href="#events" aria-label="ประวัติเหตุการณ์" data-en-label="Event history"><span aria-hidden="true">◷</span><b data-en="Event history">ประวัติเหตุการณ์</b></a>
+        <a href="#controls" aria-label="คำสั่งอุปกรณ์" data-en-label="Device controls"><span aria-hidden="true">＋</span><b data-en="Controls">คำสั่งอุปกรณ์</b></a>
+        <a href="index.html#landslide-demo" aria-label="กลับพอร์ตโฟลิโอ" data-en-label="Back to portfolio"><span aria-hidden="true">←</span><b data-en="Portfolio">พอร์ตโฟลิโอ</b></a>
+      </nav>
+      <div class="aside-foot"><b>ESP8266 NODE</b><br>MQTT · FastAPI · MongoDB</div>
+    </aside>
+
+    <main id="overview" tabindex="-1">
+      <header class="topbar">
+        <div>
+          <h1 data-en="Monitoring Station Overview">ภาพรวมสถานีตรวจวัด</h1>
+          <p class="subhead" data-en="Select a scenario to view simulated sensor readings and risk levels, or try the device controls.">เลือกสถานการณ์เพื่อดูค่าจำลองจากเซนเซอร์และระดับความเสี่ยง หรือทดลองใช้คำสั่งควบคุมอุปกรณ์</p>
+        </div>
+        <div class="top-actions">
+          <div class="live-pill"><i class="live-dot" aria-hidden="true"></i><span data-en="Simulation">โหมดจำลอง</span></div>
+          <div class="language-switch" role="group" aria-label="ภาษา" data-en-label="Language">
+            <button type="button" lang="th" aria-label="ภาษาไทย" data-language="th" aria-pressed="true">TH</button>
+            <button type="button" lang="en" aria-label="English" data-language="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="scenario-control">
+        <label for="landslide-scenario" data-en="Sensor scenario">สถานการณ์จำลอง</label>
+        <select id="landslide-scenario">
+          <option value="normal" data-en="Normal conditions">สภาพปกติ</option>
+          <option value="rain" data-en="Prolonged rain">ฝนตกต่อเนื่อง</option>
+          <option value="vibration" data-en="Vibration after rain">แรงสั่นสะเทือนหลังฝนตก</option>
+          <option value="offline" data-en="Sensor disconnected">เซนเซอร์ขาดการเชื่อมต่อ</option>
+        </select>
+      </div>
+
+      <div class="device-alert" id="deviceAlert">
+        <strong id="deviceState"></strong>
+        <small data-en="Simulated telemetry and controls">ข้อมูลและคำสั่งจำลอง</small>
+      </div>
+
+      <section class="hero-grid" aria-labelledby="risk-heading">
+        <div class="risk-panel" id="riskPanel" role="status">
+          <span class="risk-chip" id="risk-heading" data-en="SIMULATED RISK STATUS">ระดับความเสี่ยงจำลอง</span>
+          <h2 id="risk">—</h2>
+          <p id="riskDescription"></p>
+        </div>
+        <div class="summary">
+          <div class="metric">
+            <div class="metric-top"><span data-en="Soil moisture">ความชื้นในดิน</span><i class="metric-icon" aria-hidden="true">◒</i></div>
+            <div class="metric-value" id="soil">—</div><div class="metric-note" id="soilraw"></div>
+          </div>
+          <div class="metric">
+            <div class="metric-top"><span data-en="Temperature">อุณหภูมิ</span><i class="metric-icon" aria-hidden="true">°</i></div>
+            <div class="metric-value" id="temperature">—</div><div class="metric-note" id="humidity"></div>
+          </div>
+          <div class="metric">
+            <div class="metric-top"><span data-en="Marker distance">ระยะถึงจุดอ้างอิง</span><i class="metric-icon" aria-hidden="true">↕</i></div>
+            <div class="metric-value" id="distance">—</div><div class="metric-note" id="movementcm"></div>
+          </div>
+          <div class="metric">
+            <div class="metric-top"><span data-en="Movement state">สถานะการเคลื่อนตัว</span><i class="metric-icon" aria-hidden="true">⌁</i></div>
+            <div class="metric-value sensor-value" id="movement">—</div><div class="metric-note">HC-SR04</div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="sensor-heading">
+        <div class="section-head" id="sensors"><h2 id="sensor-heading" data-en="Sensor feed">ข้อมูลเซนเซอร์</h2><span data-en="Updates with the selected scenario">อัปเดตตามสถานการณ์ที่เลือก</span></div>
+        <div class="sensor-grid">
+          <div class="sensor"><div class="sensor-label" data-en="Rain / water">ฝน / น้ำ</div><div class="sensor-value" id="rain">—</div><span class="sensor-health" id="health-rain"></span></div>
+          <div class="sensor"><div class="sensor-label" data-en="Vibration">แรงสั่นสะเทือน</div><div class="sensor-value" id="vibration">—</div><span class="sensor-health" id="health-vibration"></span></div>
+          <div class="sensor"><div class="sensor-label" data-en="Soil raw signal">สัญญาณดิบจากเซนเซอร์ดิน</div><div class="sensor-value" id="soilRawCard">—</div><span class="sensor-health" id="health-soil"></span></div>
+          <div class="sensor"><div class="sensor-label">DHT11 / HC-SR04</div><div class="sensor-value" id="telemetry">—</div><span class="sensor-health" id="health-extra"></span></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="operations-heading">
+        <div class="section-head" id="events"><h2 id="operations-heading" data-en="Operations">การทำงานของสถานี</h2></div>
+        <div class="lower-grid">
+          <div class="panel">
+            <h3 data-en="Event history">ประวัติเหตุการณ์</h3>
+            <p class="panel-caption" data-en="Changes in risk level and device commands during this session.">การเปลี่ยนแปลงระดับความเสี่ยงและคำสั่งอุปกรณ์ระหว่างการใช้งานครั้งนี้</p>
+            <div class="events" id="eventsList"></div>
+          </div>
+          <div class="panel" id="controls">
+            <h3 data-en="Device controls">คำสั่งอุปกรณ์</h3>
+            <p class="panel-caption" data-en="Simulate commands to set the reference distance and control the warning LED.">จำลองคำสั่งตั้งค่าระยะอ้างอิงและควบคุมไฟเตือน LED</p>
+            <div class="control-actions">
+              <button type="button" class="primary" data-command="SET_BASELINE" data-en="⌖ Set marker baseline">⌖ ตั้งระยะอ้างอิง</button>
+              <button type="button" data-command="LED_ON" data-en="● Turn warning LED on">● เปิดไฟเตือน LED</button>
+              <button type="button" data-command="LED_OFF" data-en="○ Turn warning LED off">○ ปิดไฟเตือน LED</button>
+            </div>
+            <p id="result" role="status"></p>
+            <p class="panel-caption" id="ledState"></p>
+          </div>
+        </div>
+      </section>
+      <noscript><p>เปิด JavaScript เพื่อทดลองสถานการณ์จำลอง</p><p lang="en">Enable JavaScript to run the demo.</p></noscript>
+    </main>
+  </div>
+</body>
+</html>
